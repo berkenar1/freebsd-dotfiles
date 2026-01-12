@@ -1,0 +1,146 @@
+include GENERIC
+ident   MEDEA
+
+#############################
+# Obvious legacy hardware
+#############################
+
+# Floppy, parallel, old serial multi‑IO
+nodevice fdc
+nodevice ppc
+nodevice ppbus
+nodevice lpt
+nodevice ppi
+nodevice puc
+
+# Old ATA/SATA controllers you do not have
+nodevice ata
+nodevice mvs
+nodevice siis
+
+# Legacy SCSI HBAs
+nodevice ahc
+nodevice ahd
+nodevice hptiop
+nodevice isp
+#nodevice ispfw   # already commented in GENERIC
+nodevice mpt
+nodevice mps
+nodevice mpr
+nodevice mpi3mr
+nodevice sym
+nodevice isci
+nodevice ocs_fc
+nodevice pvscsi
+
+# Obscure RAID controllers
+nodevice arcmsr
+nodevice ciss
+nodevice ips
+nodevice smartpqi
+nodevice tws
+nodevice aac
+nodevice aacp
+nodevice aacraid
+nodevice ida
+nodevice mfi
+nodevice mlx
+nodevice mrsas
+#nodevice pst     # already commented
+
+#############################
+# PCI NICs you don't need
+#############################
+
+# Very old / uncommon PCI Ethernet (keep Intel/Realtek/igc/iflib)
+nodevice bxe
+nodevice le
+nodevice ti
+
+nodevice ae
+nodevice age
+nodevice alc
+nodevice ale
+nodevice bce
+nodevice bfe
+nodevice bge
+nodevice cas
+nodevice dc
+nodevice et
+nodevice fxp
+nodevice gem
+nodevice jme
+nodevice lge
+nodevice msk
+nodevice nfe
+nodevice nge
+nodevice sge
+nodevice sis
+nodevice sk
+nodevice ste
+nodevice stge
+nodevice vge
+nodevice vr
+nodevice xl
+nodevice axp      # AMD EPYC NIC, server‑only
+
+#############################
+# Old wireless chipsets
+#############################
+
+# Keep generic wlan devices, drop very old cards
+nodevice ath
+nodevice ath_hal
+nodevice ath_rate_sample
+nodevice ipw
+nodevice iwi
+nodevice iwn
+nodevice malo
+nodevice mwl
+nodevice ral
+nodevice wpi
+# (AX200 uses iwlwifi as a module; GENERIC doesn’t hard‑wire it here.)
+
+#############################
+# Virtualization / hypervisor‑specific
+#############################
+
+# Only if you never boot this install as a VM/guest
+nodevice virtio
+nodevice virtio_pci
+nodevice vtnet
+nodevice virtio_blk
+nodevice virtio_scsi
+nodevice virtio_balloon
+nodevice kvm_clock
+nodevice hyperv
+nooptions XENHVM
+nodevice xenefi
+nodevice xenpci
+nodevice xentimer
+
+#############################
+# Misc
+#############################
+
+# CardBus / PCMCIA (old laptop expansion slot)
+nodevice cbb
+nodevice cardbus
+
+# Legacy sound cards (keep snd_hda)
+nodevice snd_cmi
+nodevice snd_csa
+nodevice snd_emu10kx
+nodevice snd_es137x
+nodevice snd_ich
+nodevice snd_via8233
+
+# MMC/SD (only disable if your laptop has no SD card reader at all)
+#nodevice mmc
+#nodevice mmcsd
+#nodevice sdhci
+
+# USB debug noise
+nooptions USB_DEBUG
+nooptions HID_DEBUG
+

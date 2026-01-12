@@ -1,0 +1,52 @@
+# Hotkey daemon - reload config
+super + Escape
+	pkill -USR1 -x sxhkd
+
+# Terminal
+alt + Return
+	alacritty
+
+# Application launcher
+alt + space
+	rofi -show drun
+
+# Window management
+alt + {_,shift + }q
+	bspc window {-c,-c}
+
+alt + {_,shift + }f
+	bspc window -t {floating,tiled}
+
+alt + m
+	bspc window -t fullscreen
+
+# Focus/swap windows
+alt + {h,j,k,l}
+	bspc window -f {west,south,north,east}
+
+alt + shift + {h,j,k,l}
+	bspc window -s {west,south,north,east}
+
+# Preselect split
+alt + ctrl + {h,j,k,l}
+	bspc presel -p {west,south,north,east}
+
+# Workspace navigation
+alt + {1-5}
+	bspc desktop -f '^{1-5}'
+
+alt + shift + {1-5}
+	bspc window -d '^{1-5}'
+
+# Cycle layouts
+alt + ctrl + space
+	bspc desktop -l next
+
+# Volume (if you have ALSA)
+{F11,F12}
+	amixer sset Master 5{-,+}%
+
+# Screenshot
+Print
+	scrot '%Y-%m-%d_%H:%M:%S.png' -e 'mv $f ~/Pictures/'
+
